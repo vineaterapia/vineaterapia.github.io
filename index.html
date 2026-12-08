@@ -128,7 +128,11 @@
   .feat-track{display:flex;gap:8px;width:max-content}
   .feat-card{flex:0 0 124px;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(72,48,125,.04);cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;display:flex;flex-direction:column}
   .feat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--lilac-mid)}
+  .feat-card.is-new{border:1.8px solid #16141C;animation:newBorderPulse 2.2s ease-in-out infinite}
+  .feat-card.is-new:hover{animation-play-state:paused}
+  .feat-new-ribbon{background:#16141C;color:#fff;font-size:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;text-align:center;padding:2.5px 4px;line-height:1.1}
   .feat-thumb{height:52px;background:var(--lilac-soft);border-bottom:1px solid var(--line);overflow:hidden}
+  .feat-card.is-new .feat-thumb{height:42px}
   .feat-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
   .feat-info{padding:5px 7px 7px}
   .feat-cat{display:block;font-size:8.5px;font-weight:700;color:var(--lilac);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -165,6 +169,10 @@
     0%,100%{border-color:#DFB454;box-shadow:0 8px 22px rgba(178,128,28,.18),0 0 0 0 rgba(223,180,84,.48)}
     50%{border-color:#C8921F;box-shadow:0 12px 30px rgba(178,128,28,.28),0 0 0 6px rgba(223,180,84,0)}
   }
+  @keyframes newBorderPulse{
+    0%,100%{border-color:#16141C;box-shadow:0 8px 22px rgba(22,20,28,.18),0 0 0 0 rgba(22,20,28,.45)}
+    50%{border-color:#000000;box-shadow:0 12px 28px rgba(22,20,28,.28),0 0 0 6px rgba(22,20,28,0)}
+  }
   .card.recommended{background:linear-gradient(180deg,#FFFBF0 0%,#FBF0D1 100%);border:2px solid #DFB454;box-shadow:0 10px 26px rgba(178,128,28,.18);animation:recBorderPulse 2.4s ease-in-out infinite}
   .card.recommended:hover{transform:translateY(-4px);border-color:#C9972E;box-shadow:0 18px 38px rgba(178,128,28,.3);animation-play-state:paused}
   .card .rec-ribbon{background:linear-gradient(135deg,#6D4CBB,#4E2E96);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.75px;text-transform:uppercase;text-align:center;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -173,7 +181,11 @@
   .card.recommended .fsize{color:#7B6334}
   .card.recommended .btn-prev{background:rgba(255,255,255,.85);border:1px solid #E2C275;color:#56389E}
   .card.recommended .btn-prev:hover{background:#fff;border-color:#C9972E}
-  @media(prefers-reduced-motion:reduce){.card.recommended{animation:none}}
+  .card.is-new{background:linear-gradient(180deg,#FFFFFF 0%,#F5F4F8 100%);border:2px solid #16141C;box-shadow:0 10px 26px rgba(22,20,28,.16);animation:newBorderPulse 2.2s ease-in-out infinite}
+  .card.is-new:hover{transform:translateY(-4px);border-color:#000;box-shadow:0 18px 36px rgba(22,20,28,.26);animation-play-state:paused}
+  .card .new-ribbon{background:linear-gradient(135deg,#221F2B,#0D0B12);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .card.is-new .preview{height:152px;border-bottom:1px solid #D9D6E3}
+  @media(prefers-reduced-motion:reduce){.card.recommended,.card.is-new,.feat-card.is-new{animation:none}}
   .card .preview{position:relative;height:178px;background:linear-gradient(150deg,var(--lilac-soft),var(--lilac-mid));display:grid;place-items:center;border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden}
   .card .preview img.pdfthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff;z-index:1;transition:transform .25s ease}
   .card .preview:hover img.pdfthumb{transform:scale(1.03)}
@@ -333,7 +345,7 @@
   </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="manifest.js?v=202611261840"></script>
+<script src="manifest.js?v=202612081424"></script>
 <script>
 const COLORS={
   lavender:{tint:"#EDE6FA"},
@@ -573,6 +585,8 @@ function folderCard(f){
 
 function renderCategoryFiles(stage, files){
   const ordered=files.slice().sort((a,b)=>{
+    const an=a.isNew?0:1, bn=b.isNew?0:1;
+    if(an!==bn)return an-bn;
     const ar=a.recommended?0:1, br=b.recommended?0:1;
     if(ar!==br)return ar-br;
     if(a.recommended&&b.recommended)return (a.recOrder||0)-(b.recOrder||0);
@@ -591,9 +605,10 @@ function fileCard(f, showFolderTag, allowRecommended){
     :`<svg width="46" height="54" viewBox="0 0 48 56" fill="none"><path d="M6 2h26l10 10v40a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#C7B6E8" stroke-width="1.5"/><path d="M32 2v10h10" fill="#EDE6FA" stroke="#C7B6E8" stroke-width="1.5"/></svg>`;
   const folderObj=getFolder(f.folder);
   const tagHtml=(showFolderTag&&folderObj)?`<span class="folder-tag">${esc(folderObj.name)}</span>`:"";
-  const isRec=Boolean(allowRecommended&&f.recommended);
-  const ribbon=isRec?`<div class="rec-ribbon">⭐ Recurso recomendado</div>`:"";
-  const card=document.createElement("div");card.className="card"+(isRec?" recommended":"");
+  const isNew=Boolean(allowRecommended&&f.isNew);
+  const isRec=Boolean(!isNew&&allowRecommended&&f.recommended);
+  const ribbon=isNew?`<div class="new-ribbon">Recurso nuevo</div>`:(isRec?`<div class="rec-ribbon">⭐ Recurso recomendado</div>`:"");
+  const card=document.createElement("div");card.className="card"+(isNew?" is-new":(isRec?" recommended":""));
   card.innerHTML=`
     ${ribbon}
     <div class="preview">
@@ -727,16 +742,21 @@ function initFeaturedCarousel(){
   if(!track||!viewport)return;
   const withThumb=CAT.files.filter(f=>typeof f.thumb==="string"&&f.thumb.length>0);
   const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
-  const recs=shuffle(withThumb.filter(f=>f.recommended));
-  const others=shuffle(withThumb.filter(f=>!f.recommended));
-  const pool=(recs.length>=12?recs:recs.concat(others)).slice(0,16);
+  const news=withThumb.filter(f=>f.isNew);
+  const recs=shuffle(withThumb.filter(f=>!f.isNew&&f.recommended));
+  const others=shuffle(withThumb.filter(f=>!f.isNew&&!f.recommended));
+  const pool=news.concat(recs,others).slice(0,Math.max(16,news.length+8));
   if(!pool.length)return;
+
+  const headTitle=document.querySelector("#homeFeatured .feat-head h3");
+  if(headTitle&&news.length)headTitle.textContent="Nuevos y recursos destacados";
 
   function buildCard(f){
     const folderObj=getFolder(f.folder);
     const el=document.createElement("div");
-    el.className="feat-card";
+    el.className="feat-card"+(f.isNew?" is-new":"");
     el.innerHTML=`
+      ${f.isNew?'<div class="feat-new-ribbon">Recurso nuevo</div>':''}
       <div class="feat-thumb"><img src="${esc(f.thumb)}" alt="${esc(f.title||f.name)}" loading="lazy"></div>
       <div class="feat-info">
         <span class="feat-cat">${esc(folderObj?folderObj.name:"Recurso clínico")}</span>
