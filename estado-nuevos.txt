@@ -897,6 +897,7 @@ KNOWN|parejas/diario-de-comportamiento-relacional.pdf
 KNOWN|parejas/distorsiones-cognitivas-en-las-relaciones.pdf
 KNOWN|parejas/estilos-de-apego-en-la-edad-adulta.pdf
 KNOWN|parejas/explorar-valores-y-colaboracion-en-la-relacion.pdf
+KNOWN|parejas/guia-y-ejercicios-responsabilidad-afectiva.pdf
 KNOWN|parejas/identificar-signos-de-una-relacion-abusiva.pdf
 KNOWN|parejas/plan-de-autocuidado-post-ruptura.pdf
 KNOWN|parejas/reestructurar-pensamientos-tras-una-ruptura.pdf
@@ -1013,3 +1014,4 @@ NEW|parejas/TEST-escala-de-apego-adulto-ecr-12.pdf
 NEW|parejas/TEST-escala-de-distres-por-ruptura-bds.pdf
 NEW|parejas/TEST-indice-de-satisfaccion-de-pareja-csi-16.pdf
 NEW|parejas/cuadernillo-pre-sesion-pareja-vinculos-y-duelo.pdf
+NEW|parejas/guia-y-ejercicios-responsabilidad-afectiva.pdf
