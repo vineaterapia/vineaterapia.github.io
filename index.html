@@ -61,6 +61,9 @@
   .nav-item.active .badge{background:rgba(255,255,255,.22);color:#fff}
   .sidebar-foot{margin-top:auto;padding:16px 12px 2px;font-size:11.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line)}
   .sidebar-foot strong{color:var(--lilac);font-weight:700}
+  .logout-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:11px;color:#7B5B8E;font-size:13.5px;font-weight:600;margin-top:10px;border:1px solid var(--line);background:var(--paper);transition:.15s}
+  .logout-btn:hover{background:#FCECEF;border-color:#F0C7D2;color:#9F2D49}
+  .logout-btn svg{width:17px;height:17px;flex:0 0 17px}
 
   /* Main */
   .main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -291,8 +294,14 @@
 <script>
 (function(){
   try{
-    if(localStorage.getItem("vat_gate_ok")==="252ee00d8b5409e25cfbdb69db0cf705af95e2732e19803eabe664b9ef863c9f"){
+    var ok=localStorage.getItem("vat_gate_ok")==="252ee00d8b5409e25cfbdb69db0cf705af95e2732e19803eabe664b9ef863c9f";
+    var last=Number(localStorage.getItem("vat_last_active")||0);
+    if(ok&&last&&(Date.now()-last)<15*60*1000){
       document.documentElement.classList.add("vat-unlocked");
+      localStorage.setItem("vat_last_active",String(Date.now()));
+    }else if(ok){
+      localStorage.removeItem("vat_gate_ok");
+      localStorage.removeItem("vat_last_active");
     }
   }catch(e){}
 })();
@@ -331,6 +340,10 @@
       </div>
     </div>
     <nav id="nav"></nav>
+    <button type="button" class="logout-btn" id="logoutBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Cerrar sesión</span>
+    </button>
     <div class="sidebar-foot" id="foot"></div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
@@ -898,12 +911,49 @@ function initFeaturedCarousel(){
 })();
 (function initAuthGate(){
   const HASH="252ee00d8b5409e25cfbdb69db0cf705af95e2732e19803eabe664b9ef863c9f";
+  const IDLE_MS=15*60*1000;
   const form=document.getElementById("authForm");
   const input=document.getElementById("authInput");
   const toggle=document.getElementById("authToggle");
   const err=document.getElementById("authErr");
   const card=document.getElementById("authCard");
+  const logoutBtn=document.getElementById("logoutBtn");
   if(!form||!input)return;
+
+  let lastTouch=0;
+  function touchActivity(force){
+    if(!document.documentElement.classList.contains("vat-unlocked"))return;
+    const now=Date.now();
+    if(force||now-lastTouch>10000){
+      lastTouch=now;
+      try{localStorage.setItem("vat_last_active",String(now))}catch(ex){}
+    }
+  }
+  function lockSession(msg){
+    try{
+      localStorage.removeItem("vat_gate_ok");
+      localStorage.removeItem("vat_last_active");
+    }catch(ex){}
+    closeModal();
+    closeSidebar();
+    document.documentElement.classList.remove("vat-unlocked");
+    input.value="";
+    err.textContent=msg||"";
+  }
+  if(logoutBtn)logoutBtn.onclick=()=>lockSession("");
+
+  ["mousemove","mousedown","keydown","scroll","touchstart","click"].forEach(ev=>{
+    window.addEventListener(ev,()=>touchActivity(false),{passive:true});
+  });
+  setInterval(()=>{
+    if(!document.documentElement.classList.contains("vat-unlocked"))return;
+    let last=0;
+    try{last=Number(localStorage.getItem("vat_last_active")||0)}catch(ex){}
+    if(!last||(Date.now()-last)>=IDLE_MS){
+      lockSession("Tu sesión se cerró tras 15 minutos de inactividad.");
+    }
+  },15000);
+
   toggle.onclick=()=>{input.type=input.type==="password"?"text":"password"};
   async function sha256(str){
     const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
@@ -915,7 +965,12 @@ function initFeaturedCarousel(){
     const val=input.value.trim();
     const h=await sha256(val);
     if(h===HASH){
-      try{localStorage.setItem("vat_gate_ok",HASH)}catch(ex){}
+      const now=String(Date.now());
+      try{
+        localStorage.setItem("vat_gate_ok",HASH);
+        localStorage.setItem("vat_last_active",now);
+      }catch(ex){}
+      lastTouch=Date.now();
       document.documentElement.classList.add("vat-unlocked");
       render();
     }else{
