@@ -193,6 +193,7 @@ KNOWN|familia/duelo-por-la-familia-que-no-tuve.pdf
 KNOWN|familia/el-sistema-familiar.pdf
 KNOWN|familia/emociones-de-la-infancia.pdf
 KNOWN|familia/experiencias-que-me-marcaron.pdf
+KNOWN|familia/guia-como-comunicar-la-separacion-a-tus-hijos.pdf
 KNOWN|familia/la-parentalizacion.pdf
 KNOWN|familia/las-5-heridas-basicas.pdf
 KNOWN|familia/limites-dentro-de-la-familia.pdf
@@ -1010,6 +1011,7 @@ KNOWN|trauma/tr03-la-ventana-de-tolerancia.pdf
 KNOWN|trauma/tr04-tecnicas-de-anclaje.pdf
 KNOWN|trauma/ventana-de-tolerancia.pdf
 KNOWN|trauma/y-vinculos.pdf
+NEW|familia/guia-como-comunicar-la-separacion-a-tus-hijos.pdf
 NEW|parejas/TEST-escala-de-apego-adulto-ecr-12.pdf
 NEW|parejas/TEST-escala-de-distres-por-ruptura-bds.pdf
 NEW|parejas/TEST-indice-de-satisfaccion-de-pareja-csi-16.pdf
