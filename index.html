@@ -263,9 +263,63 @@
     .wrap{padding:20px 18px 60px}
     .head h2{font-size:30px}
   }
+  /* Access Gate */
+  html:not(.vat-unlocked) .sidebar,html:not(.vat-unlocked) .main,html:not(.vat-unlocked) .backdrop{display:none!important}
+  .auth-gate{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 20%,#EFE8FA 0%,var(--paper) 65%)}
+  html.vat-unlocked .auth-gate{display:none!important}
+  .auth-card{width:100%;max-width:410px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:38px 30px 32px;box-shadow:0 20px 50px rgba(72,48,125,.11);text-align:center}
+  .auth-logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#7C5AC8,#5D3EA8);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 10px 24px rgba(109,76,187,.26)}
+  .auth-logo svg{width:28px;height:28px}
+  .auth-card h2{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);line-height:1.1;letter-spacing:-.3px}
+  .auth-sub{font-size:13.5px;color:var(--muted);margin-top:6px;margin-bottom:24px;font-weight:500}
+  .auth-field{position:relative;display:flex;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;transition:.16s;margin-bottom:12px}
+  .auth-field:focus-within{border-color:var(--lilac);background:var(--white);box-shadow:0 0 0 3px rgba(109,76,187,.12)}
+  .auth-field svg.k-ic{width:17px;height:17px;color:var(--subtle);flex:0 0 17px}
+  .auth-field input{width:100%;border:none;outline:none;background:none;padding:13px 10px;font-size:14.5px;color:var(--ink)}
+  .auth-toggle{color:var(--subtle);padding:6px;display:grid;place-items:center;border-radius:8px}
+  .auth-toggle:hover{color:var(--lilac)}
+  .auth-toggle svg{width:17px;height:17px}
+  .auth-btn{width:100%;padding:13px 18px;border-radius:12px;background:linear-gradient(135deg,#7C5AC8,#56389E);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 8px 20px rgba(109,76,187,.28);transition:.15s}
+  .auth-btn:hover{background:linear-gradient(135deg,#6D4CBB,#4A2F8B);transform:translateY(-1px)}
+  .auth-err{min-height:20px;font-size:12.5px;color:#B93855;font-weight:600;margin-top:10px}
+  .auth-foot{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.5}
+  .auth-foot a{color:var(--lilac);font-weight:700}
+  .auth-foot a:hover{text-decoration:underline}
+  @keyframes authShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .auth-card.shake{animation:authShake .28s ease-in-out}
 </style>
+<script>
+(function(){
+  try{
+    if(localStorage.getItem("vat_gate_ok")==="651653a9d4daf28baf417a8b41f5b780faa8006f201de37546d98ebdf1f624c8"){
+      document.documentElement.classList.add("vat-unlocked");
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card" id="authCard">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20V3.5a.5.5 0 0 0-.65-.48l-6 2A.5.5 0 0 0 6 5.5V20"/><circle cx="10" cy="12" r=".75" fill="#fff"/></svg>
+      </div>
+      <h2>Vine a Terapia</h2>
+      <p class="auth-sub">Biblioteca Psicológica · Acceso privado</p>
+      <form id="authForm" autocomplete="off">
+        <div class="auth-field">
+          <svg class="k-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          <input type="password" id="authInput" placeholder="Ingresa tu clave de acceso" required />
+          <button type="button" class="auth-toggle" id="authToggle" aria-label="Mostrar u ocultar clave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <button type="submit" class="auth-btn">Entrar a la biblioteca</button>
+        <div class="auth-err" id="authErr"></div>
+      </form>
+      <div class="auth-foot">¿Aún no tienes tu clave?<br>Consigue acceso en <a href="https://vineaterapia.com/recursos">vineaterapia.com/recursos</a></div>
+    </div>
+  </div>
   <aside class="sidebar" id="sidebar">
     <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Volver al inicio de la biblioteca">
       <div class="logo">
@@ -841,6 +895,36 @@ function initFeaturedCarousel(){
   }
   input.addEventListener("focus",()=>{input.placeholder=base});
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)loop();
+})();
+(function initAuthGate(){
+  const HASH="651653a9d4daf28baf417a8b41f5b780faa8006f201de37546d98ebdf1f624c8";
+  const form=document.getElementById("authForm");
+  const input=document.getElementById("authInput");
+  const toggle=document.getElementById("authToggle");
+  const err=document.getElementById("authErr");
+  const card=document.getElementById("authCard");
+  if(!form||!input)return;
+  toggle.onclick=()=>{input.type=input.type==="password"?"text":"password"};
+  async function sha256(str){
+    const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    err.textContent="";
+    const val=input.value.trim();
+    const h=await sha256(val);
+    if(h===HASH){
+      try{localStorage.setItem("vat_gate_ok",HASH)}catch(ex){}
+      document.documentElement.classList.add("vat-unlocked");
+      render();
+    }else{
+      err.textContent="Clave incorrecta. Verifica mayúsculas y puntos.";
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+  };
 })();
 initFeaturedCarousel();
 render();
