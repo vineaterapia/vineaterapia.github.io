@@ -750,13 +750,13 @@ function triggerBlobDownload(blob,filename){
 }
 
 let toastTimer=null;
-function showToast(msg){
+function showToast(msg,ms){
   const el=document.getElementById("vatToast");
   if(!el)return;
   el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>'+esc(msg)+'</span>';
   el.classList.add("show");
   if(toastTimer)clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),5200);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),ms||5500);
 }
 
 async function getFileBlob(f){
@@ -788,7 +788,8 @@ async function sendToPatient(f,btn){
     const filename=f.name||"recurso.pdf";
     const file=new File([blob],filename,{type:blob.type||"application/pdf"});
     const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&window.innerWidth<=1024);
-    if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      if(!isMobile)showToast("Elige WhatsApp en el menú compartir. Si «Copiar» duplica el archivo en tu equipo, usa WhatsApp directo o Descargar y arrástralo.",7000);
       await navigator.share({files:[file]});
     }else{
       triggerBlobDownload(blob,filename);
