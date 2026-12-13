@@ -333,6 +333,7 @@ KNOWN|h-eval/evaluaciones-pcl-5-2.pdf
 KNOWN|h-eval/evaluaciones-pcl-5-3.pdf
 KNOWN|h-eval/evaluaciones-pcl-5.pdf
 KNOWN|h-eval/evluaciones-m-chat.pdf
+KNOWN|h-eval/examen-del-estado-mental.pdf
 KNOWN|h-eval/guia-escalas-clinicas.pdf
 KNOWN|h-hs-docs/check-list-pre-sesion.pdf
 KNOWN|h-hs-docs/cheklist-pre-sesion.pdf
@@ -365,6 +366,7 @@ KNOWN|h-hs-docs/historia-clinica.pdf
 KNOWN|h-hs-docs/hoja-de-derivacion.pdf
 KNOWN|h-hs-docs/informe-de-alta.pdf
 KNOWN|h-hs-docs/informe-para-terceros.pdf
+KNOWN|h-hs-docs/informe-psicologico-mascota-de-apoyo-emocional.pdf
 KNOWN|h-hs-docs/mapa-de-resistencia.pdf
 KNOWN|h-hs-docs/objetivos-terapeuticos.pdf
 KNOWN|h-hs-docs/plan-de-seguridad.pdf
@@ -1012,6 +1014,8 @@ KNOWN|trauma/tr04-tecnicas-de-anclaje.pdf
 KNOWN|trauma/ventana-de-tolerancia.pdf
 KNOWN|trauma/y-vinculos.pdf
 NEW|familia/guia-como-comunicar-la-separacion-a-tus-hijos.pdf
+NEW|h-eval/examen-del-estado-mental.pdf
+NEW|h-hs-docs/informe-psicologico-mascota-de-apoyo-emocional.pdf
 NEW|parejas/TEST-escala-de-apego-adulto-ecr-12.pdf
 NEW|parejas/TEST-escala-de-distres-por-ruptura-bds.pdf
 NEW|parejas/TEST-indice-de-satisfaccion-de-pareja-csi-16.pdf
