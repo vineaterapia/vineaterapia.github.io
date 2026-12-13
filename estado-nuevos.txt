@@ -735,6 +735,7 @@ KNOWN|h-pos/marco-teorico.pdf
 KNOWN|h-pos/mis-fortalezas.pdf
 KNOWN|h-pos/registro-experiencias-de-flujo.pdf
 KNOWN|h-pos/vida-con-sentido.pdf
+KNOWN|h-prot/formato-de-informe-mascotas.pdf
 KNOWN|h-prot/protocolo-intervencion-tcc-duelo-complicado.pdf
 KNOWN|h-prot/protocolo-tcc-trastorno-estres-postraumatico.pdf
 KNOWN|h-prot/protocolo-tratamiento-tag-atencion-primaria.pdf
@@ -1016,6 +1017,7 @@ KNOWN|trauma/y-vinculos.pdf
 NEW|familia/guia-como-comunicar-la-separacion-a-tus-hijos.pdf
 NEW|h-eval/examen-del-estado-mental.pdf
 NEW|h-hs-docs/informe-psicologico-mascota-de-apoyo-emocional.pdf
+NEW|h-prot/formato-de-informe-mascotas.pdf
 NEW|parejas/TEST-escala-de-apego-adulto-ecr-12.pdf
 NEW|parejas/TEST-escala-de-distres-por-ruptura-bds.pdf
 NEW|parejas/TEST-indice-de-satisfaccion-de-pareja-csi-16.pdf
