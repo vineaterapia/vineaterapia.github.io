@@ -59,6 +59,7 @@ familia/lo-que-me-llevo-y-lo-que-decido-dejar.pdf
 perfeccionismo/identificar-tus-rasgos-perfeccionistas.pdf
 
 # Parejas
+parejas/preparar-la-ruptura-guia-practica.pdf
 parejas/estilos-de-apego-en-la-edad-adulta.pdf
 parejas/identificar-signos-de-una-relacion-abusiva.pdf
 parejas/reestructurar-pensamientos-tras-una-ruptura.pdf
