@@ -904,6 +904,7 @@ KNOWN|parejas/explorar-valores-y-colaboracion-en-la-relacion.pdf
 KNOWN|parejas/guia-y-ejercicios-responsabilidad-afectiva.pdf
 KNOWN|parejas/identificar-signos-de-una-relacion-abusiva.pdf
 KNOWN|parejas/plan-de-autocuidado-post-ruptura.pdf
+KNOWN|parejas/preparar-la-ruptura-guia-practica.pdf
 KNOWN|parejas/reestructurar-pensamientos-tras-una-ruptura.pdf
 KNOWN|perfeccionismo/desafiando-mis-pensamientos-perfeccionistas.pdf
 KNOWN|perfeccionismo/desentranar-el-perfeccionismo-una-mirada-practica.pdf
@@ -1018,8 +1019,4 @@ NEW|familia/guia-como-comunicar-la-separacion-a-tus-hijos.pdf
 NEW|h-eval/examen-del-estado-mental.pdf
 NEW|h-hs-docs/informe-psicologico-mascota-de-apoyo-emocional.pdf
 NEW|h-prot/formato-de-informe-mascotas.pdf
-NEW|parejas/TEST-escala-de-apego-adulto-ecr-12.pdf
-NEW|parejas/TEST-escala-de-distres-por-ruptura-bds.pdf
-NEW|parejas/TEST-indice-de-satisfaccion-de-pareja-csi-16.pdf
-NEW|parejas/cuadernillo-pre-sesion-pareja-vinculos-y-duelo.pdf
-NEW|parejas/guia-y-ejercicios-responsabilidad-afectiva.pdf
+NEW|parejas/preparar-la-ruptura-guia-practica.pdf
